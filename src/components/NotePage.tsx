@@ -5,7 +5,7 @@ export default function NotePage({ note }: { note: Note }) {
     <main className="note">
       <a className="note__back" href="#projects">Back to the portfolio</a>
       <header className="note__head">
-        <p className="note__project">{note.project}</p>
+        <p className="pill pill--accent note__project">{note.project}</p>
         <h1 className="note__title">{note.title}</h1>
         <p className="note__dek">{note.dek}</p>
       </header>

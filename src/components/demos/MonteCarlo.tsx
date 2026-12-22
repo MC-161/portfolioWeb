@@ -55,11 +55,11 @@ export default function MonteCarlo() {
 
     const draw = (upto: number, showVar: boolean) => {
       ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(255,255,255,.06)';
+      ctx.strokeStyle = 'rgba(20,20,20,.12)';
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(0, y(100)); ctx.lineTo(w, y(100)); ctx.stroke();
 
-      ctx.globalAlpha = 0.16;
+      ctx.globalAlpha = 0.13;
       ctx.strokeStyle = line;
       for (const p of paths) {
         ctx.beginPath();

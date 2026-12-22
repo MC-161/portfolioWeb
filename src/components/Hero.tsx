@@ -1,12 +1,64 @@
 import { useEffect, useRef } from 'react';
 import { PROFILE } from '../data';
 import { trackCv } from '../track';
+import { Icon } from './Icon';
 import Terminal from './Terminal';
+
+// Career so far, oldest first. Months only where the CV gives them.
+const TIMELINE: { year: string; events: { label: string; tone: string }[] }[] = [
+  { year: '2024', events: [{ label: 'DotPlot accelerator, 1st of 7 teams', tone: 'sky' }] },
+  { year: '2025', events: [
+    { label: 'Software engineer intern, American Express', tone: 'blue' },
+    { label: 'Started Risk Watch, final-year project', tone: 'violet' },
+  ] },
+  { year: '2026', events: [
+    { label: 'First Class BSc Computer Science', tone: 'accent' },
+    { label: 'Shipped liftstore and Weak Link', tone: 'teal' },
+    { label: 'Building Price Watch and Trading Floor', tone: 'magenta' },
+  ] },
+];
+
+const SLOTS = 11;
+
+function Timeline() {
+  return (
+    <div className="tl" aria-label="Timeline">
+      <ol className="tl__years">
+        {TIMELINE.map((y) => (
+          <li key={y.year} className="tl__year">
+            <span className="tl__label">{y.year}</span>
+            <ol className="tl__ticks">
+              {Array.from({ length: SLOTS }, (_, i) => {
+                const k = y.events.length;
+                const j = y.events.findIndex((_, n) => Math.round(((n + 1) * SLOTS) / (k + 1)) - 1 === i);
+                const ev = y.events[j];
+                return ev ? (
+                  <li key={i} className={`tl__ev tl__ev--${ev.tone}`} tabIndex={0}>
+                    <span className="tl__tip">{ev.label}</span>
+                  </li>
+                ) : (
+                  <li key={i} className="tl__dot" aria-hidden="true" style={{ '--h': `${4 + ((i * 7 + y.year.charCodeAt(3)) % 5) * 3}px` } as React.CSSProperties} />
+                );
+              })}
+            </ol>
+          </li>
+        ))}
+      </ol>
+      <div className="tl__now">
+        <Icon name="pulse" />
+        <span>
+          <b>Available now</b>
+          <small>Graduate backend roles, London</small>
+        </span>
+      </div>
+    </div>
+  );
+}
 
 // Glass readouts around the terminal. Every number is from the CV.
 function QueryWidget() {
   return (
-    <div className="glass w w--query" style={{ '--d': 18 } as React.CSSProperties}>
+    <div className="glass w w--query" >
       <p className="w__label">Query time, 4M rows</p>
       <div className="w__bars">
         <div className="w__barrow"><span>Row store</span><b>104.9 ms</b></div>
@@ -23,7 +75,7 @@ function AdoptionWidget() {
   const r = 38;
   const c = 2 * Math.PI * r;
   return (
-    <div className="glass w w--ring" style={{ '--d': 30 } as React.CSSProperties}>
+    <div className="glass w w--ring" >
       <svg viewBox="0 0 100 100" className="ring" aria-hidden="true">
         <circle cx="50" cy="50" r="46" className="ring__ticks" />
         <circle cx="50" cy="50" r={r} className="ring__base" />
@@ -40,7 +92,7 @@ function AdoptionWidget() {
 
 function AllocWidget() {
   return (
-    <div className="glass w w--alloc" style={{ '--d': 22 } as React.CSSProperties}>
+    <div className="glass w w--alloc" >
       <p className="w__label">Allocations per op</p>
       <p className="w__big"><s>62</s> 4</p>
       <div className="w__spark" aria-hidden="true">
@@ -55,7 +107,7 @@ function AllocWidget() {
 
 function LoadWidget() {
   return (
-    <div className="glass w w--claim" style={{ '--d': 34 } as React.CSSProperties}>
+    <div className="glass w w--claim" >
       <p className="w__label">Errors under load</p>
       <p className="w__big">0</p>
       <div className="w__load" aria-hidden="true">
@@ -68,11 +120,11 @@ function LoadWidget() {
 }
 
 export default function Hero() {
-  const ref = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
 
-  // Widgets drift a little with the pointer, each at its own depth.
+  // The readouts drift a little with the pointer, each column at its own depth.
   useEffect(() => {
-    const el = ref.current;
+    const el = stage.current;
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let raf = 0;
     const onMove = (e: PointerEvent) => {
@@ -88,54 +140,45 @@ export default function Hero() {
   }, []);
 
   return (
-    <header className="hero" ref={ref}>
-      <div className="hero__glow" aria-hidden="true" />
-      <svg className="hero__arcs" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <linearGradient id="arcA" x1="0" x2="1">
-            <stop offset="0" stopColor="#3D5CFF" stopOpacity="0" />
-            <stop offset=".35" stopColor="#3D5CFF" />
-            <stop offset=".7" stopColor="#8EA2FF" />
-            <stop offset="1" stopColor="#8EA2FF" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path className="arc arc--glow" d="M-80 860 C 260 840, 420 520, 700 420 S 1180 120, 1520 60" />
-        <path className="arc" d="M-80 860 C 260 840, 420 520, 700 420 S 1180 120, 1520 60" />
-        <path className="arc arc--thin" d="M-60 300 C 200 120, 520 80, 760 180 S 1220 520, 1500 470" />
-      </svg>
-
-      <div className="hero__stage">
-        <svg className="links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M24 17 H28.5 L32 24" />
-          <path d="M25 58 H28.5 L32 50" />
-          <path d="M77 17 H71.5 L68 24" />
-          <path d="M76 58 H71.5 L68 50" />
-        </svg>
-        <span className="dot" style={{ left: '32%', top: '24%' }} />
-        <span className="dot" style={{ left: '32%', top: '50%' }} />
-        <span className="dot" style={{ left: '68%', top: '24%' }} />
-        <span className="dot" style={{ left: '68%', top: '50%' }} />
-
-        <div className="hero__term" style={{ '--d': 8 } as React.CSSProperties}><Terminal /></div>
-        <QueryWidget />
-        <AdoptionWidget />
-        <AllocWidget />
-        <LoadWidget />
+    <header className="hero" id="top">
+      <div className="hero__head reveal">
+        <div>
+          <h1 className="hero__name">Mahfuz Chowdhury</h1>
+          <p className="hero__lede">Backend engineer. I build systems that hold up, and measure them to prove it.</p>
+        </div>
+        <div className="hero__links">
+          <a className="iconbtn" href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Icon name="github" /></a>
+          <a className="iconbtn" href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          <a className="btn btn--light" href={`mailto:${PROFILE.email}`}>Email me</a>
+          <a className="btn btn--dark" href={PROFILE.cv} download onClick={() => trackCv('hero')}><Icon name="download" />CV</a>
+        </div>
       </div>
 
-      <h1 className="hero__name">
-        <span className="hero__line">Mahfuz</span>
-        <span className="hero__line hero__line--2">Chowdhury</span>
-      </h1>
+      <div className="reveal"><Timeline /></div>
 
-      <div className="hero__copy">
-        <p className="hero__lede">Backend engineer. I build systems that hold up, and I measure them to prove it.</p>
-        <p className="hero__facts">First Class CS, City, University of London, 2026. Software engineer intern at American Express, 2025.</p>
-        <p className="hero__avail"><span className="hero__availdot" aria-hidden="true" />Available now for graduate backend roles in London</p>
-        <div className="hero__actions">
-          <a className="btn btn--loud" href={PROFILE.cv} download onClick={() => trackCv('hero')}>Download CV</a>
-          <a className="btn btn--glass" href={`mailto:${PROFILE.email}`}>Email me</a>
-          <a className="btn btn--glass" href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a>
+      <div className="stage-hero reveal" ref={stage}>
+        <div className="stage-hero__glow" aria-hidden="true" />
+        <svg className="stage-hero__arcs" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="arcA" x1="0" x2="1">
+              <stop offset="0" stopColor="#3D5CFF" stopOpacity="0" />
+              <stop offset=".35" stopColor="#3D5CFF" />
+              <stop offset=".7" stopColor="#9AABFF" />
+              <stop offset="1" stopColor="#9AABFF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path className="arc arc--glow" d="M-60 560 C 220 540, 360 330, 600 270 S 1000 80, 1260 40" />
+          <path className="arc" d="M-60 560 C 220 540, 360 330, 600 270 S 1000 80, 1260 40" />
+          <path className="arc arc--thin" d="M-40 190 C 180 70, 430 50, 640 120 S 1020 340, 1250 300" />
+        </svg>
+        <div className="stage-hero__col stage-hero__col--l">
+          <QueryWidget />
+          <AdoptionWidget />
+        </div>
+        <div className="stage-hero__term"><Terminal /></div>
+        <div className="stage-hero__col stage-hero__col--r">
+          <AllocWidget />
+          <LoadWidget />
         </div>
       </div>
     </header>

@@ -11,6 +11,7 @@ import Skills from './components/Skills';
 import Contact from './components/Contact';
 import NotePage from './components/NotePage';
 import { NOTES } from './notes';
+import { useReveal } from './reveal';
 
 // Write-ups open at #notes-<id>; everything else is the main page.
 function useNote() {
@@ -35,6 +36,7 @@ function useNote() {
 
 export default function App() {
   const note = useNote();
+  useReveal(note);
 
   useEffect(() => {
     document.title = note ? `${note.title} | Mahfuz Chowdhury` : 'Mahfuz Chowdhury | Software Engineer';
@@ -49,24 +51,26 @@ export default function App() {
   }, [note]);
 
   return (
-    <div id="top">
+    <div className="shell">
       <a className="skip" href={note ? '#note' : '#experience'}>Skip to content</a>
-      <Nav />
-      {note ? (
-        <div id="note"><NotePage note={note} /></div>
-      ) : (
-        <>
-          <Hero />
-          <main>
-            <Section id="experience" title="Experience"><Experience /></Section>
-            <Section id="projects" title="Projects"><Projects /></Section>
-            <Section id="open-source" title="Open source"><OpenSource /></Section>
-            <Section id="writing" title="Write-ups"><Writing /></Section>
-            <Section id="skills" title="Skills"><Skills /></Section>
-          </main>
-        </>
-      )}
-      <Contact />
+      <Nav note={!!note} />
+      <div className="content">
+        {note ? (
+          <div id="note"><NotePage note={note} /></div>
+        ) : (
+          <>
+            <Hero />
+            <main>
+              <Section id="experience" title="Experience" sub="Where I’ve shipped production code."><Experience /></Section>
+              <Section id="projects" title="Projects" sub="Each one runs. Switch views to see the product, how it’s built and a live model of the core idea."><Projects /></Section>
+              <Section id="open-source" title="Open source" sub="A performance fix to a Go ledger, and what review taught me."><OpenSource /></Section>
+              <Section id="writing" title="Write-ups" sub="The reasoning behind the numbers."><Writing /></Section>
+              <Section id="skills" title="Skills" sub="What I use day to day."><Skills /></Section>
+            </main>
+          </>
+        )}
+        <Contact />
+      </div>
       <Analytics />
     </div>
   );

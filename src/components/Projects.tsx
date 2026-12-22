@@ -4,18 +4,20 @@ import QueryRace from './demos/QueryRace';
 import MonteCarlo from './demos/MonteCarlo';
 import JobClaim from './demos/JobClaim';
 import OrderBook from './demos/OrderBook';
+import Num from './Num';
+import { Icon } from './Icon';
 import ProductVideo from './ProductVideo';
 import Architecture from './Architecture';
 import { FLOOR, LIFTSTORE, PRICEWATCH, RISKWATCH } from '../diagrams';
 
 interface View { id: string; label: string; render: () => ReactNode }
-interface Showcase { chip: string; views: View[] }
+interface Showcase { chip: string; tone: string; stat?: string; unit?: string; statLabel?: string; views: View[] }
 
 // What each project shows: the real product where there is one, how it is
 // built, and a small live model of the core idea.
 const SHOWCASE: Showcase[] = [
   {
-    chip: '20× faster',
+    chip: '20× faster', tone: 'blue', stat: '5.2', unit: 'ms', statLabel: 'per query',
     views: [
       { id: 'demo', label: 'Product', render: () => <ProductVideo src="media/liftstore.mp4" poster="media/liftstore.jpg" address="weak-link.vercel.app" label="Walkthrough of Weak Link: enter your lifts, see which one is holding you back, and try what-if numbers, all answered by the liftstore engine." /> },
       { id: 'arch', label: 'Architecture', render: () => <Architecture d={LIFTSTORE} id="ls" /> },
@@ -23,7 +25,7 @@ const SHOWCASE: Showcase[] = [
     ],
   },
   {
-    chip: '10,000 paths in 0.41 s',
+    chip: '10,000 paths', tone: 'violet', stat: '0.41', unit: 's', statLabel: 'per run',
     views: [
       { id: 'demo', label: 'Product', render: () => <ProductVideo src="media/riskwatch.mp4" poster="media/riskwatch.jpg" address="riskwatch1.vercel.app" label="Walkthrough of Risk Watch: buying a stock in one tap, live prices, stress-testing a bad day, a 10,000-path Monte Carlo on the C++ engine in 0.41 s, cross-checked prices, the model grading itself, and candle-by-candle market replay." /> },
       { id: 'arch', label: 'Architecture', render: () => <Architecture d={RISKWATCH} id="rw" /> },
@@ -31,14 +33,14 @@ const SHOWCASE: Showcase[] = [
     ],
   },
   {
-    chip: 'In progress',
+    chip: 'In progress', tone: 'teal', stat: '0', statLabel: 'double claims',
     views: [
       { id: 'model', label: 'Claim design', render: () => <JobClaim /> },
       { id: 'arch', label: 'Architecture', render: () => <Architecture d={PRICEWATCH} id="pw" /> },
     ],
   },
   {
-    chip: 'Replays byte for byte',
+    chip: 'In progress', tone: 'ember', statLabel: 'replays byte for byte',
     views: [
       { id: 'model', label: 'Order book', render: () => <OrderBook /> },
       { id: 'arch', label: 'Architecture', render: () => <Architecture d={FLOOR} id="tf" /> },
@@ -51,7 +53,7 @@ function Stage({ s, i, name }: { s: Showcase; i: number; name: string }) {
   const view = s.views.find((v) => v.id === active) ?? s.views[0];
   const base = `stage-${i}`;
   return (
-    <div className={`stage stage--${i}`}>
+    <div className={`stage aura aura--${s.tone}`}>
       <div className="stage__top">
         <div className="tabs" role="tablist" aria-label={`${name}: what to show`}>
           {s.views.map((v) => (
@@ -69,7 +71,7 @@ function Stage({ s, i, name }: { s: Showcase; i: number; name: string }) {
             </button>
           ))}
         </div>
-        <span className="stage__chip">{s.chip}</span>
+        <span className="pill pill--glass">{s.chip}</span>
       </div>
       <div className="stage__panel" role="tabpanel" id={`${base}-panel`} aria-labelledby={`${base}-tab-${view.id}`} key={view.id}>
         {view.render()}
@@ -79,24 +81,35 @@ function Stage({ s, i, name }: { s: Showcase; i: number; name: string }) {
 }
 
 function ProjectRow({ p, i }: { p: Project; i: number }) {
+  const s = SHOWCASE[i];
   return (
-    <article className="project">
-      <div className="project__text">
-        <h3 className="project__name">{p.name}</h3>
-        <p className="project__kind">{p.kind}, {p.period}</p>
-        <ul className="project__points">
-          {p.points.map((t) => <li key={t}>{t}</li>)}
-        </ul>
-        <p className="project__stack">{p.stack.join(' / ')}</p>
-        <p className="project__links">
-          {p.live && <a className="btn btn--loud btn--sm" href={p.live} target="_blank" rel="noreferrer">Try it live</a>}
-          {p.note && <a className="link" href={`#notes-${p.note}`}>Read the write-up</a>}
-          {p.repo
-            ? <a className="link" href={p.repo} target="_blank" rel="noreferrer">Read the code</a>
-            : <span className="project__status">{p.status}, code not public yet</span>}
-        </p>
+    <article className="project tile reveal">
+      <header className="project__head">
+        <div>
+          <p className="project__kind"><span className={`swatch swatch--${s.tone}`} aria-hidden="true" />{p.kind}<span className="project__period">{p.period}</span></p>
+          <h3 className="project__name">{p.name}</h3>
+        </div>
+        <div className="project__stat">
+          {s.stat && <Num value={s.stat} unit={s.unit} />}
+          <span className="project__statlabel">{s.statLabel}</span>
+        </div>
+      </header>
+      <div className="project__body">
+        <div className="project__text">
+          <ul className="project__points">
+            {p.points.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+          <ul className="chips" aria-label="Stack">{p.stack.map((t) => <li key={t}>{t}</li>)}</ul>
+          <p className="project__links">
+            {p.live && <a className="btn btn--dark btn--sm" href={p.live} target="_blank" rel="noreferrer">Try it live<Icon name="arrow" /></a>}
+            {p.note && <a className="btn btn--light btn--sm" href={`#notes-${p.note}`}>Write-up</a>}
+            {p.repo
+              ? <a className="btn btn--light btn--sm" href={p.repo} target="_blank" rel="noreferrer"><Icon name="github" />Code</a>
+              : <span className="project__status">{p.status}, code not public yet</span>}
+          </p>
+        </div>
+        <Stage s={s} i={i} name={p.name} />
       </div>
-      <Stage s={SHOWCASE[i]} i={i} name={p.name} />
     </article>
   );
 }
@@ -108,13 +121,16 @@ export default function Projects() {
       <div className="projects">
         {all.map((p, i) => <ProjectRow key={p.name} p={p} i={i} />)}
       </div>
-      <div className="earlier">
+      <div className="earlier reveal">
         <h3 className="earlier__title">Earlier work</h3>
-        <ul>
+        <ul className="earlier__list">
           {EARLIER.map((e) => (
             <li key={e.name}>
-              <a className="link" href={e.repo} target="_blank" rel="noreferrer">{e.name}</a>
-              <span>{e.note}</span>
+              <a className="earlier__item" href={e.repo} target="_blank" rel="noreferrer">
+                <b>{e.name}</b>
+                <span>{e.note}</span>
+                <Icon name="arrow" />
+              </a>
             </li>
           ))}
         </ul>

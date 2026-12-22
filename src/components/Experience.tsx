@@ -12,14 +12,18 @@ function RoleEntry({ role }: { role: Role }) {
   const listId = `${role.company.replace(/\W+/g, '-').toLowerCase()}-points`;
 
   return (
-    <li className="role">
-      <div className="role__when">
-        <span>{role.period}</span>
-        <span className="role__place">{role.place}</span>
+    <li className="role tile reveal">
+      <div className="role__head">
+        <div>
+          <h3 className="role__company">{role.company}</h3>
+          <p className="role__title">{role.title}</p>
+        </div>
+        <div className="role__when">
+          <span className="pill pill--soft">{role.period}</span>
+          <span className="role__place">{role.place}</span>
+        </div>
       </div>
       <div className="role__what">
-        <h3 className="role__company">{role.company}</h3>
-        <p className="role__title">{role.title}</p>
         <ul className="role__points" id={listId}>
           {points.map((p) => <li key={p}>{p}</li>)}
         </ul>
@@ -34,7 +38,7 @@ function RoleEntry({ role }: { role: Role }) {
             {open ? 'Show fewer' : `Show ${extra} more`}
           </button>
         )}
-        <p className="stack">{role.stack.join(', ')}</p>
+        <ul className="chips" aria-label="Stack">{role.stack.map((t) => <li key={t}>{t}</li>)}</ul>
         {role.company === 'American Express' && (
           <div className="role__diagram">
             <p className="role__diagram-title">How the migration kept consumers running</p>
