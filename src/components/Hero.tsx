@@ -14,7 +14,7 @@ const TIMELINE: { year: string; events: { label: string; tone: string }[] }[] = 
   { year: '2026', events: [
     { label: 'First Class BSc Computer Science', tone: 'accent' },
     { label: 'Shipped liftstore and Weak Link', tone: 'teal' },
-    { label: 'Building Price Watch and Trading Floor', tone: 'magenta' },
+    { label: 'Building Trading Floor', tone: 'magenta' },
   ] },
 ];
 

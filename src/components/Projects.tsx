@@ -19,7 +19,7 @@ const SHOWCASE: Showcase[] = [
   {
     chip: '20× faster', tone: 'blue', stat: '5.2', unit: 'ms', statLabel: 'per query',
     views: [
-      { id: 'demo', label: 'Product', render: () => <ProductVideo src="media/liftstore.mp4" poster="media/liftstore.jpg" address="weak-link.vercel.app" label="Walkthrough of Weak Link: enter your lifts, see which one is holding you back, and try what-if numbers, all answered by the liftstore engine." /> },
+      { id: 'demo', label: 'Product', render: () => <ProductVideo src="media/liftstore.mp4" poster="media/liftstore.jpg" address="weak-link.vercel.app" sound label="Walkthrough of Weak Link: enter your lifts, see which one is holding you back, try what-if numbers and other weight classes, and pick your third attempt." /> },
       { id: 'arch', label: 'Architecture', render: () => <Architecture d={LIFTSTORE} id="ls" /> },
       { id: 'bench', label: 'Benchmark', render: () => <QueryRace /> },
     ],
@@ -33,8 +33,9 @@ const SHOWCASE: Showcase[] = [
     ],
   },
   {
-    chip: 'In progress', tone: 'teal', stat: '0', statLabel: 'double claims',
+    chip: 'Mac app', tone: 'teal', stat: '0', statLabel: 'double claims',
     views: [
+      { id: 'demo', label: 'Product', render: () => <ProductVideo src="media/pricewatch.mp4" poster="media/pricewatch.jpg" address="github.com/MC-161/priceWatch" sound label="Walkthrough of Price Watch: paste a product link, name your price, and get one alert when the price drops to it. No account, and it runs on your Mac." /> },
       { id: 'model', label: 'Claim design', render: () => <JobClaim /> },
       { id: 'arch', label: 'Architecture', render: () => <Architecture d={PRICEWATCH} id="pw" /> },
     ],

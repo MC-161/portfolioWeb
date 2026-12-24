@@ -107,13 +107,13 @@ export const PROJECTS: Project[] = [
     name: 'Price Watch',
     kind: 'Distributed price monitoring and alerting',
     period: '2026',
-    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Testcontainers'],
+    stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Testcontainers', 'Tauri'],
     points: [
-      'Built so far: the poll loop, exact money (BigDecimal to NUMERIC, never floats), and parse failures stored as errors rather than a £0 price, with integration tests on real PostgreSQL via Testcontainers.',
-      'Next: SELECT FOR UPDATE SKIP LOCKED claiming with leases so many instances never poll the same target, and a transactional outbox so an alert is never lost or sent twice.',
+      'Watches product pages and sends one alert when a price drops to your number. Instances claim due jobs with SELECT FOR UPDATE SKIP LOCKED and leases: in tests on real PostgreSQL, 8 threads race for 1,000 jobs and each is claimed exactly once.',
+      'The price and its alert are saved in one transaction through an outbox, so a crash never loses an alert, and a resend replaces the notification rather than adding a second. A page it can’t read is stored as an error, never a £0 price.',
+      'Released as a Mac app with its own embedded PostgreSQL, running the same SQL as the multi-instance server.',
     ],
     repo: 'https://github.com/MC-161/priceWatch',
-    status: 'In progress',
   },
   {
     name: 'Trading Floor',

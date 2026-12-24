@@ -66,7 +66,7 @@ export default function JobClaim() {
         <span><i className="job job--A" />instance A · {count('A')}</span>
         <span><i className="job job--B" />instance B · {count('B')}</span>
       </div>
-      <p className="demo__foot"><strong>The claim model being built:</strong> rows one instance holds are skipped by the other, so no job is taken twice.</p>
+      <p className="demo__foot"><strong>How jobs are claimed:</strong> rows one instance holds are skipped by the other, so no job is taken twice.</p>
     </div>
   );
 }

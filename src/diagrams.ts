@@ -53,9 +53,9 @@ export const PRICEWATCH: Diagram = {
     { id: 'a', x: 8, y: 30, label: 'Scheduler A' },
     { id: 'b', x: 8, y: 252, label: 'Scheduler B' },
     { id: 'pg', x: 200, y: 128, w: 150, h: 84, label: 'PostgreSQL', sub: 'jobs + outbox, one txn', tone: 'loud' },
-    { id: 'src', x: 470, y: 30, w: 160, label: 'Price sources', sub: 'retailer APIs' },
+    { id: 'src', x: 470, y: 30, w: 160, label: 'Price sources', sub: 'shop pages' },
     { id: 'disp', x: 470, y: 141, w: 160, label: 'Outbox dispatcher', sub: 'idempotent' },
-    { id: 'out', x: 470, y: 252, w: 160, label: 'Alerts', sub: 'email, push', tone: 'store' },
+    { id: 'out', x: 470, y: 252, w: 160, label: 'Alerts', sub: 'phone, desktop', tone: 'store' },
   ],
   edges: [
     { from: 'a', to: 'pg', label: 'SKIP LOCKED', lx: -8, ly: -10 },
@@ -66,7 +66,7 @@ export const PRICEWATCH: Diagram = {
   ],
   route: ['a', 'pg', 'src', 'pg', 'disp', 'out'],
   route2: ['b', 'pg', 'src', 'pg'],
-  note: 'The design being built: each instance only sees rows nobody else has locked, and the alert is written in the same transaction as the price, so it is never lost or sent twice.',
+  note: 'Each instance only sees rows nobody else has locked. The alert is written in the same transaction as the price, so a crash never loses it, and a resend replaces the first notification.',
 };
 
 export const FLOOR: Diagram = {
