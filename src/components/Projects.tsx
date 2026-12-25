@@ -27,7 +27,7 @@ const SHOWCASE: Showcase[] = [
   {
     chip: '10,000 paths', tone: 'violet', stat: '0.41', unit: 's', statLabel: 'per run',
     views: [
-      { id: 'demo', label: 'Product', render: () => <ProductVideo src="media/riskwatch.mp4" poster="media/riskwatch.jpg" address="riskwatch1.vercel.app" label="Walkthrough of Risk Watch: buying a stock in one tap, live prices, stress-testing a bad day, a 10,000-path Monte Carlo on the C++ engine in 0.41 s, cross-checked prices, the model grading itself, and candle-by-candle market replay." /> },
+      { id: 'demo', label: 'Product', render: () => <ProductVideo src="media/riskwatch.mp4" poster="media/riskwatch.jpg" address="riskwatch1.vercel.app" sound label="Walkthrough of Risk Watch, a beginner’s way into investing: finance terms in plain English, $100,000 of paper money, a first stock, how much you could lose, a 10,000-path Monte Carlo, spreading your risk, and practising on past markets." /> },
       { id: 'arch', label: 'Architecture', render: () => <Architecture d={RISKWATCH} id="rw" /> },
       { id: 'model', label: 'Monte Carlo', render: () => <MonteCarlo /> },
     ],
