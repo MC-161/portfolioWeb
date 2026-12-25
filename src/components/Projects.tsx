@@ -43,6 +43,7 @@ const SHOWCASE: Showcase[] = [
   {
     chip: 'In progress', tone: 'ember', statLabel: 'replays byte for byte',
     views: [
+      { id: 'demo', label: 'Product', render: () => <ProductVideo src="media/tradingfloor.mp4" poster="media/tradingfloor.jpg" address="Trading Floor, coming soon" sound label="Trailer for Trading Floor, a party game: each player privately learns part of what a company is worth, then everyone trades live from their phones against one order book on the TV until the real value is revealed." /> },
       { id: 'model', label: 'Order book', render: () => <OrderBook /> },
       { id: 'arch', label: 'Architecture', render: () => <Architecture d={FLOOR} id="tf" /> },
     ],
